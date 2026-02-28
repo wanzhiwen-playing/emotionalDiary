@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#f8f9fa">
+    <title>心情日记 · Mood Journal</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <!-- 主容器 -->
+    <div id="app" class="app-container">
+        
+        <!-- 首页：心情选择 -->
+        <div id="home-view" class="view active">
+            <header class="app-header">
+                <h1 class="app-title">今天感觉如何？</h1>
+                <p class="app-subtitle">轻触选择你的心情</p>
+            </header>
+
+            <div class="mood-grid">
+                <!-- 默认情绪图标 -->
+                <button class="mood-item" data-mood="happy" data-emoji="😊">
+                    <span class="mood-emoji">😊</span>
+                    <span class="mood-label">开心</span>
+                </button>
+                <button class="mood-item" data-mood="anxious" data-emoji="😰">
+                    <span class="mood-emoji">😰</span>
+                    <span class="mood-label">焦虑</span>
+                </button>
+                <button class="mood-item" data-mood="calm" data-emoji="😌">
+                    <span class="mood-emoji">😌</span>
+                    <span class="mood-label">平静</span>
+                </button>
+                <button class="mood-item" data-mood="angry" data-emoji="😠">
+                    <span class="mood-emoji">😠</span>
+                    <span class="mood-label">愤怒</span>
+                </button>
+                <button class="mood-item" data-mood="sad" data-emoji="😢">
+                    <span class="mood-emoji">😢</span>
+                    <span class="mood-label">低落</span>
+                </button>
+                <button class="mood-item" data-mood="tired" data-emoji="😴">
+                    <span class="mood-emoji">😴</span>
+                    <span class="mood-label">疲惫</span>
+                </button>
+                <button class="mood-item" data-mood="excited" data-emoji="🤩">
+                    <span class="mood-emoji">🤩</span>
+                    <span class="mood-label">兴奋</span>
+                </button>
+                <button class="mood-item mood-add" id="add-mood-btn">
+                    <span class="mood-emoji">➕</span>
+                    <span class="mood-label">新增</span>
+                </button>
+            </div>
+
+            <footer class="bottom-nav">
+                <button class="nav-btn active" data-view="home">
+                    <span class="nav-icon">✨</span>
+                    <span class="nav-label">记录</span>
+                </button>
+                <button class="nav-btn" data-view="history">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">周总结</span>
+                </button>
+            </footer>
+        </div>
+
+        <!-- 模型选择页 -->
+        <div id="model-select-view" class="view">
+            <header class="view-header">
+                <button class="back-btn" id="back-to-home">←</button>
+                <h2 class="view-title">选择记录方式</h2>
+            </header>
+
+            <div class="model-cards">
+                <button class="model-card" data-model="abc">
+                    <div class="model-icon">🔄</div>
+                    <h3 class="model-name">ABC 模型</h3>
+                    <p class="model-desc">探索事件、信念与情绪的关系</p>
+                    <span class="model-tag">认知行为疗法</span>
+                </button>
+
+                <button class="model-card" data-model="evidence">
+                    <div class="model-icon">🔍</div>
+                    <h3 class="model-name">证据核查法</h3>
+                    <p class="model-desc">检验想法是否有事实支撑</p>
+                    <span class="model-tag">理性思维</span>
+                </button>
+
+                <button class="model-card" data-model="surfing">
+                    <div class="model-icon">🌊</div>
+                    <h3 class="model-name">情绪冲浪</h3>
+                    <p class="model-desc">观察冲动如何自然消退</p>
+                    <span class="model-tag">正念练习</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ABC 模型记录页 -->
+        <div id="abc-view" class="view">
+            <header class="view-header">
+                <button class="back-btn" id="back-from-abc">←</button>
+                <h2 class="view-title">ABC 模型</h2>
+            </header>
+
+            <form id="abc-form" class="record-form">
+                <div class="form-section">
+                    <label class="form-label">
+                        <span class="label-icon">A</span>
+                        <span class="label-text">诱发事件 (Activating Event)</span>
+                    </label>
+                    <p class="form-hint">发生了什么事情？尽可能客观地描述。</p>
+                    <textarea class="form-input" name="event" rows="3" placeholder="例如：今天开会时，我的提案被领导否决了"></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label class="form-label">
+                        <span class="label-icon">B</span>
+                        <span class="label-text">信念/想法 (Belief)</span>
+                    </label>
+                    <p class="form-hint">你对这件事的看法是什么？你告诉自己什么？</p>
+                    <textarea class="form-input" name="belief" rows="3" placeholder="例如：我觉得自己很失败，大家一定觉得我很无能"></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label class="form-label">
+                        <span class="label-icon">C</span>
+                        <span class="label-text">情绪结果 (Consequence)</span>
+                    </label>
+                    <p class="form-hint">这个想法让你产生了什么情绪和行为？</p>
+                    <textarea class="form-input" name="consequence" rows="3" placeholder="例如：感到沮丧和焦虑，不想再参加会议"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">完成记录</button>
+            </form>
+        </div>
+
+        <!-- 证据核查法记录页 -->
+        <div id="evidence-view" class="view">
+            <header class="view-header">
+                <button class="back-btn" id="back-from-evidence">←</button>
+                <h2 class="view-title">证据核查法</h2>
+            </header>
+
+            <form id="evidence-form" class="record-form">
+                <div class="form-section">
+                    <label class="form-label">
+                        <span class="label-icon">💭</span>
+                        <span class="label-text">你的想法是什么？</span>
+                    </label>
+                    <p class="form-hint">写下让你困扰的那个念头。</p>
+                    <textarea class="form-input" name="thought" rows="3" placeholder="例如：我永远做不好这件事"></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label class="form-label">
+                        <span class="label-icon">✅</span>
+                        <span class="label-text">支持证据</span>
+                    </label>
+                    <p class="form-hint">有哪些事实支持这个想法？</p>
+                    <textarea class="form-input" name="support" rows="3" placeholder="例如：这次确实没做好"></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label class="form-label">
+                        <span class="label-icon">❌</span>
+                        <span class="label-text">反对证据</span>
+                    </label>
+                    <p class="form-hint">有哪些事实不支持这个想法？</p>
+                    <textarea class="form-input" name="against" rows="3" placeholder="例如：上次我成功完成了类似的任务"></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label class="form-label">
+                        <span class="label-icon">🔄</span>
+                        <span class="label-text">更平衡的想法</span>
+                    </label>
+                    <p class="form-hint">综合证据后，你能想到更客观的看法吗？</p>
+                    <textarea class="form-input" name="balanced" rows="3" placeholder="例如：这次没做好，但我有能力通过练习改进"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">完成记录</button>
+            </form>
+        </div>
+
+        <!-- 情绪冲浪记录页 -->
+        <div id="surfing-view" class="view">
+            <header class="view-header">
+                <button class="back-btn" id="back-from-surfing">←</button>
+                <h2 class="view-title">情绪冲浪</h2>
+            </header>
+
+            <form id="surfing-form" class="record-form">
+                <div class="form-section">
+                    <label class="form-label">
+                        <span class="label-icon">🌊</span>
+                        <span class="label-text">冲动强度</span>
+                    </label>
+                    <p class="form-hint">此刻你的冲动或不适感有多强？（1-10）</p>
+                    <div class="intensity-slider">
+                        <input type="range" name="intensity" min="1" max="10" value="5" class="slider">
+                        <div class="slider-value">5</div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <label class="form-label">
+                        <span class="label-icon">🧘</span>
+                        <span class="label-text">身体感受</span>
+                    </label>
+                    <p class="form-hint">这种感觉在身体的哪个部位？是什么样的感觉？</p>
+                    <textarea class="form-input" name="body" rows="3" placeholder="例如：胸口发紧，像有块石头压着"></textarea>
+                </div>
+
+                <div class="form-section">
+                    <label class="form-label">
+                        <span class="label-icon">👁️</span>
+                        <span class="label-text">观察记录</span>
+                    </label>
+                    <p class="form-hint">不评判，只是观察：这个感觉如何变化？</p>
+                    <textarea class="form-input" name="observation" rows="3" placeholder="例如：深呼吸后，紧绷感稍微减轻了"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">完成记录</button>
+            </form>
+        </div>
+
+        <!-- 疏导卡片页 -->
+        <div id="card-view" class="view">
+            <div class="card-container">
+                <div class="encouragement-card">
+                    <div class="card-mood-display">
+                        <span class="card-emoji" id="card-emoji">😊</span>
+                    </div>
+                    <h3 class="card-title" id="card-title">你做得很好</h3>
+                    <p class="card-message" id="card-message">记录情绪是自我关怀的第一步</p>
+                    <div class="card-date" id="card-date"></div>
+                </div>
+                <button class="card-action-btn" id="back-to-home-from-card">返回首页</button>
+            </div>
+        </div>
+
+        <!-- 周总结页 -->
+        <div id="history-view" class="view">
+            <header class="view-header">
+                <h2 class="view-title">本周心情</h2>
+            </header>
+
+            <div class="week-summary">
+                <div class="week-chart" id="week-chart">
+                    <!-- 动态生成 -->
+                </div>
+                <div class="week-stats" id="week-stats">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+
+            <div class="history-list" id="history-list">
+                <!-- 动态生成历史记录 -->
+            </div>
+
+            <footer class="bottom-nav">
+                <button class="nav-btn" data-view="home">
+                    <span class="nav-icon">✨</span>
+                    <span class="nav-label">记录</span>
+                </button>
+                <button class="nav-btn active" data-view="history">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">周总结</span>
+                </button>
+            </footer>
+        </div>
+
+        <!-- 新增心情弹窗 -->
+        <div id="add-mood-modal" class="modal">
+            <div class="modal-content">
+                <h3 class="modal-title">新增心情</h3>
+                <form id="add-mood-form">
+                    <input type="text" class="modal-input" id="new-mood-emoji" placeholder="输入 Emoji（如 🥰）" maxlength="2">
+                    <input type="text" class="modal-input" id="new-mood-label" placeholder="心情名称（如：感动）" maxlength="4">
+                    <div class="modal-actions">
+                        <button type="button" class="modal-btn cancel" id="cancel-add-mood">取消</button>
+                        <button type="submit" class="modal-btn confirm">确定</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

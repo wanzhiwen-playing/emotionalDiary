@@ -1,0 +1,23 @@
+# 操作系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 临时文件
+*.log
+*.tmp
+
+# 图标文件（用户需要自己生成）
+icon-192.png
+icon-512.png
+
+# Node modules（如果将来添加）
+node_modules/
+package-lock.json
